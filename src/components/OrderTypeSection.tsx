@@ -5,7 +5,6 @@ import { getCopy } from '../config/translations';
 interface OrderTypeSectionProps {
   lang: Language;
   orderType: OrderType;
-  deliveryFeeEgp: number;
   minOrderEgp: number;
   onSelectOrderType: (type: OrderType) => void;
 }
@@ -13,14 +12,13 @@ interface OrderTypeSectionProps {
 export function OrderTypeSection({
   lang,
   orderType,
-  deliveryFeeEgp,
   minOrderEgp,
   onSelectOrderType,
 }: OrderTypeSectionProps) {
   const copy = getCopy(lang);
 
   const deliveryMetaParts = [
-    `${copy.orderType.deliveryMeta}: ${deliveryFeeEgp} ${copy.menu.currency}`,
+    `${copy.orderType.deliveryMeta}: ${copy.orderType.deliveryByZoneValue}`,
   ];
   if (minOrderEgp > 0) {
     deliveryMetaParts.push(
@@ -33,6 +31,7 @@ export function OrderTypeSection({
     title: string;
     desc: string;
     meta: string;
+    hint?: string;
     Icon: typeof Bike;
   }> = [
     {
@@ -40,6 +39,7 @@ export function OrderTypeSection({
       title: copy.orderType.deliveryTitle,
       desc: copy.orderType.deliveryDesc,
       meta: deliveryMetaParts.join(' · '),
+      hint: copy.orderType.deliveryFeeHint,
       Icon: Bike,
     },
     {
@@ -78,7 +78,7 @@ export function OrderTypeSection({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          {cards.map(({ type, title, desc, meta, Icon }) => {
+          {cards.map(({ type, title, desc, meta, hint, Icon }) => {
             const isSelected = orderType === type;
             return (
               <button
@@ -129,6 +129,15 @@ export function OrderTypeSection({
                 >
                   {meta}
                 </p>
+                {hint && (
+                  <p
+                    className={`text-[11px] mt-1 leading-snug ${
+                      isSelected ? 'text-[#FFF6E9]/70' : 'text-[#1B1B1F]/60'
+                    }`}
+                  >
+                    {hint}
+                  </p>
+                )}
               </button>
             );
           })}

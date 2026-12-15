@@ -149,6 +149,25 @@ export interface ParsedSheetMenu {
   open: boolean;
   hours: SheetHours | null;
   forceOpen: boolean;
+  prepMinutes: number | null;
+}
+
+export function parseSheetPrepMinutes(raw: unknown): number | null {
+  if (raw === null || raw === undefined || typeof raw === 'boolean') {
+    return null;
+  }
+  if (typeof raw === 'object') {
+    return null;
+  }
+  const normalized = normalizeArabicDigits(String(raw)).trim();
+  if (!normalized) {
+    return null;
+  }
+  const parsed = Number(normalized);
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    return null;
+  }
+  return parsed;
 }
 
 export function isScriptConfigured(scriptUrl: string): boolean {
@@ -874,6 +893,12 @@ export function parseSheetMenuResponse(raw: unknown): ParsedSheetMenu | null {
     open?: unknown;
     hours?: unknown;
     forceOpen?: unknown;
+    prepMinutes?: unknown;
+    prepTimeMinutes?: unknown;
+    estimatedPrepMinutes?: unknown;
+    estimatedMinutes?: unknown;
+    settings?: Record<string, unknown>;
+    [key: string]: unknown;
   };
 
   if (!Array.isArray(data.menu)) return null;
@@ -978,6 +1003,22 @@ export function parseSheetMenuResponse(raw: unknown): ParsedSheetMenu | null {
   const hours = parseSheetHours(data.hours);
   const forceOpen = parseForceOpenFlag(data.forceOpen);
 
+  const settingsObj =
+    data.settings && typeof data.settings === 'object' && !Array.isArray(data.settings)
+      ? (data.settings as Record<string, unknown>)
+      : null;
+  const rawPrepValue =
+    data['الوقت المتوقع للتحضير (دقيقة)'] ??
+    data.estimatedPrepMinutes ??
+    data.prepTimeMinutes ??
+    data.prepMinutes ??
+    data.estimatedMinutes ??
+    settingsObj?.['الوقت المتوقع للتحضير (دقيقة)'] ??
+    settingsObj?.estimatedPrepMinutes ??
+    settingsObj?.prepTimeMinutes ??
+    settingsObj?.prepMinutes;
+  const prepMinutes = parseSheetPrepMinutes(rawPrepValue);
+
   const isClosed =
     !forceOpen &&
     (data.open === false ||
@@ -994,6 +1035,7 @@ export function parseSheetMenuResponse(raw: unknown): ParsedSheetMenu | null {
     open: !isClosed,
     hours,
     forceOpen,
+    prepMinutes,
   };
 }
 
@@ -1149,7 +1191,7 @@ export function buildWhatsAppOrderMessage(params: {
   lines.push(``);
   lines.push(`المجموع الفرعي: ${subtotal} ج.م`);
   if (orderType === 'delivery') {
-    lines.push(`رسوم التوصيل: ${deliveryFee} ج.م`);
+    lines.push(`رسوم التوصيل: حسب المنطقة`);
   }
   lines.push(`*الإجمالي المطلوب: ${total} ج.م*`);
   lines.push(``);

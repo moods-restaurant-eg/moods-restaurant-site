@@ -39,19 +39,6 @@ export interface MenuItem {
   badgeEn?: string;
 }
 
-export interface ReviewItem {
-  id: string;
-  authorAr: string;
-  authorEn: string;
-  visitTypeAr: string;
-  visitTypeEn: string;
-  rating: number;
-  textAr: string;
-  textEn: string;
-  dateAr: string;
-  dateEn: string;
-}
-
 export interface GalleryPhoto {
   id: string;
   src: string;
@@ -135,9 +122,11 @@ export const RESTAURANT_CONFIG = {
     },
   },
 
-  // ✅ 6. تقييم خرائط جوجل الظاهر في الهيرو
+  // ✅ 6. تقييم خرائط جوجل الظاهر في الهيرو وقسم التقييمات
   googleRating: '4.2',
   googleReviewCount: '+1300',
+  googleMapsReviewsUrl:
+    'https://www.google.com/maps/search/?api=1&query=MOODS+%D9%82%D9%86%D8%A7',
 
   // ✅ 6. روابط السوشيال ميديا (استبدل الروابط بروابط صفحات المطعم الفعلية)
   socialLinks: {
@@ -145,19 +134,10 @@ export const RESTAURANT_CONFIG = {
     instagram: 'https://www.instagram.com/',
   },
 
-  // ✅ 7. إعدادات متتبع حالة الطلب (توضيح المدة التقديرية وتوقيت الانتقال التلقائي في الوضع التجريبي)
-  // HOW TO CONNECT TO A REAL BACKEND LATER:
-  // Replace `useDemoSimulation: true` with an API polling call in `OrderStatusTracker.tsx`
-  // (e.g., fetch(`/api/orders/${order.orderNumber}`)) or Firebase Firestore `onSnapshot` listener
-  // that reads the live `statusStep` (0 = Received, 1 = Preparing, 2 = Out/Ready) updated by the cashier.
+  // ✅ 7. إعدادات متتبع حالة الطلب
   orderTracking: {
     useDemoSimulation: true,
-    stepDelayMs: 6000, // Demo progression interval per step (6 seconds)
-    estimatedMinutes: {
-      delivery: '30 – 45',
-      takeaway: '15 – 20',
-      'dine-in': '15 – 25',
-    },
+    stepDelayMs: 6000,
   },
 } as const;
 
@@ -624,57 +604,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Rich espresso with velvety microfoam or aromatic dark-roast Turkish coffee',
     price: 65,
     image: MOODS_IMAGES.dessertDrinks,
-  },
-];
-
-export const CUSTOMER_REVIEWS: ReviewItem[] = [
-  {
-    id: 'rev-1',
-    authorAr: 'أحمد محمود',
-    authorEn: 'Ahmed Mahmoud',
-    visitTypeAr: 'طلب عائلي — الدور الثاني',
-    visitTypeEn: 'Family Dinner — 2nd Floor',
-    rating: 5,
-    textAr: 'أحسن مكان في قنا للعائلات! الدور التاني هادي ومريح جداً، والأولاد انبسطوا في ركن الألعاب وإحنا طلبنا سماش برجر وبيتزا بيبروني كانوا سخنين وطعمهم ممتاز.',
-    textEn: 'Best family spot in Qena! The second floor is quiet and super cozy, the kids loved the play area while we enjoyed hot Smash Burgers and Pepperoni Pizza.',
-    dateAr: 'منذ يومين',
-    dateEn: '2 days ago',
-  },
-  {
-    id: 'rev-2',
-    authorAr: 'سارة عبد الرحمن',
-    authorEn: 'Sara Abdelrahman',
-    visitTypeAr: 'طلب توصيل أونلاين',
-    visitTypeEn: 'Online Delivery Order',
-    rating: 5,
-    textAr: 'التوصيل وصل في نص ساعة لشارع المحطة والأكل مغلف كويس وسخن. فكرة الطلب من المنيو وإرساله على الواتساب وفرت وقت كتير بدل انتظار التليفون.',
-    textEn: 'Delivery arrived in 30 minutes well-packed and hot. Ordering straight from the menu via WhatsApp saved us so much waiting time on the phone.',
-    dateAr: 'منذ أسبوع',
-    dateEn: '1 week ago',
-  },
-  {
-    id: 'rev-3',
-    authorAr: 'كريم حسان',
-    authorEn: 'Kareem Hassan',
-    visitTypeAr: 'قعدة كافيه — أصدقاء',
-    visitTypeEn: 'Cafe Hangout — Friends',
-    rating: 4,
-    textAr: 'الوافل بالشوكولاتة والآيس كراميل لاتيه مستواهم عالي جداً مقارنة بأي كافيه في قنا، والديكور والإضاءة بيدوا موود رايق بالليل.',
-    textEn: 'The Belgian chocolate waffle and iced caramel latte are top-notch for Qena, and the lighting gives such a great late-night vibe.',
-    dateAr: 'منذ أسبوعين',
-    dateEn: '2 weeks ago',
-  },
-  {
-    id: 'rev-4',
-    authorAr: 'منى الطاهر',
-    authorEn: 'Mona El-Taher',
-    visitTypeAr: 'استلام تيك أواي',
-    visitTypeEn: 'Takeaway Pickup',
-    rating: 5,
-    textAr: 'دايماً باطلب تيك أواي وجبة الدجاج المشوي مع الرز بالزعفران قبل ما أروح، الكونتر سريع ومنظم جداً والمكان نضيف في شارع 23 يوليو.',
-    textEn: 'I always grab the herb grilled chicken platter as takeaway on my way home. The counter is fast and organized right on 23 July Street.',
-    dateAr: 'منذ 3 أسابيع',
-    dateEn: '3 weeks ago',
   },
 ];
 

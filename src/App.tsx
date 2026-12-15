@@ -58,6 +58,7 @@ export default function App() {
     RESTAURANT_CONFIG.minOrderEgp
   );
   const [deliveryZones, setDeliveryZones] = useState<DeliveryZone[]>([]);
+  const [sheetPrepMinutes, setSheetPrepMinutes] = useState<number | null>(null);
   const [effectiveOpeningHours, setEffectiveOpeningHours] =
     useState<OpeningHoursConfig>(RESTAURANT_CONFIG.openingHours);
   const [isRestaurantOpen, setIsRestaurantOpen] = useState<boolean>(() =>
@@ -115,6 +116,7 @@ export default function App() {
             setDeliveryFeeEgp(RESTAURANT_CONFIG.deliveryFeeEgp);
           }
           setMinOrderEgp(parsed.minOrder ?? RESTAURANT_CONFIG.minOrderEgp);
+          setSheetPrepMinutes(parsed.prepMinutes);
           const openStatus = computeRestaurantOpenFromSheet({
             parsedMenu: parsed,
             baseOpeningHours: RESTAURANT_CONFIG.openingHours,
@@ -132,6 +134,7 @@ export default function App() {
             setDeliveryFeeEgp(RESTAURANT_CONFIG.deliveryFeeEgp);
             setMinOrderEgp(RESTAURANT_CONFIG.minOrderEgp);
             setDeliveryZones([]);
+            setSheetPrepMinutes(null);
             setIsUsingFallbackMenu(true);
           }
           const fallbackStatus = computeRestaurantOpenFromSheet({
@@ -172,7 +175,7 @@ export default function App() {
       : { matchedZone: null, outsideZones: false };
   const activeDeliveryFee =
     orderType === 'delivery'
-      ? zoneResolution.outsideZones
+      ? !pickedLocation || zoneResolution.outsideZones
         ? 0
         : zoneResolution.matchedZone
           ? zoneResolution.matchedZone.fee
@@ -249,7 +252,6 @@ export default function App() {
         <OrderTypeSection
           lang={lang}
           orderType={orderType}
-          deliveryFeeEgp={deliveryFeeEgp}
           minOrderEgp={minOrderEgp}
           onSelectOrderType={setOrderType}
         />
@@ -274,6 +276,7 @@ export default function App() {
           <OrderStatusTracker
             lang={lang}
             activeOrder={activeOrder}
+            prepMinutes={sheetPrepMinutes}
             onStartNewOrder={() => {
               setActiveOrder(null);
               document

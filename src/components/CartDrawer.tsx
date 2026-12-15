@@ -114,9 +114,15 @@ export function CartDrawer({
           distanceKm: null,
         };
 
+  const isMissingDeliveryLocation =
+    orderType === 'delivery' &&
+    (!pickedLocation ||
+      !Number.isFinite(pickedLocation.lat) ||
+      !Number.isFinite(pickedLocation.lng));
+
   const activeDeliveryFee =
     orderType === 'delivery'
-      ? zoneResolution.outsideZones
+      ? isMissingDeliveryLocation || zoneResolution.outsideZones
         ? 0
         : zoneResolution.matchedZone
           ? zoneResolution.matchedZone.fee
@@ -138,12 +144,6 @@ export function CartDrawer({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
-
-  const isMissingDeliveryLocation =
-    orderType === 'delivery' &&
-    (!pickedLocation ||
-      !Number.isFinite(pickedLocation.lat) ||
-      !Number.isFinite(pickedLocation.lng));
 
   const isOutOfDeliveryRadius =
     orderType === 'delivery' && zoneResolution.outsideZones;
@@ -510,9 +510,11 @@ export function CartDrawer({
                 <span>{copy.cart.deliveryFee}</span>
                 <span data-testid="cart-delivery-fee" className="font-bold tabular-nums">
                   {orderType === 'delivery'
-                    ? isOutOfDeliveryRadius
-                      ? '—'
-                      : `${totals.deliveryFee} ${copy.menu.currency}`
+                    ? isMissingDeliveryLocation
+                      ? copy.cart.deliveryFeeByZone
+                      : isOutOfDeliveryRadius
+                        ? '—'
+                        : `${totals.deliveryFee} ${copy.menu.currency}`
                     : copy.cart.free}
                 </span>
               </div>

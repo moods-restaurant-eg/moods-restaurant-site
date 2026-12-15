@@ -29,6 +29,7 @@ import {
 interface OrderStatusTrackerProps {
   lang: Language;
   activeOrder: ActiveOrder;
+  prepMinutes?: number | null;
   onStartNewOrder: () => void;
 }
 
@@ -38,6 +39,7 @@ const POLL_INTERVAL_MS = 5000;
 export function OrderStatusTracker({
   lang,
   activeOrder,
+  prepMinutes = null,
   onStartNewOrder,
 }: OrderStatusTrackerProps) {
   const copy = getCopy(lang);
@@ -96,8 +98,10 @@ export function OrderStatusTracker({
     };
   }, [activeOrder.orderNumber, activeOrder.createdAtMs, activeOrder.status]);
 
-  const estimatedRange =
-    RESTAURANT_CONFIG.orderTracking.estimatedMinutes[activeOrder.orderType];
+  const hasPrepMinutes =
+    typeof prepMinutes === 'number' &&
+    Number.isFinite(prepMinutes) &&
+    prepMinutes > 0;
 
   const isCancelled = status === 'ملغي';
   const activeStepIndex = getOrderStatusStepIndex(status);
@@ -168,15 +172,20 @@ export function OrderStatusTracker({
               </h2>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B1B1F] border border-white/10 text-sm shrink-0">
-              <Clock className="w-4 h-4 text-[#FF5A3C]" aria-hidden="true" />
-              <span className="text-[#FFF6E9]/80">
-                {copy.tracker.estimatedTimeLabel}:
-              </span>
-              <strong className="tabular-nums text-[#F5B700]">
-                {estimatedRange} {copy.tracker.minutes}
-              </strong>
-            </div>
+            {hasPrepMinutes && (
+              <div
+                data-testid="tracker-prep-time"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B1B1F] border border-white/10 text-sm shrink-0"
+              >
+                <Clock className="w-4 h-4 text-[#FF5A3C]" aria-hidden="true" />
+                <span className="text-[#FFF6E9]/80">
+                  {copy.tracker.estimatedTimeLabel}:
+                </span>
+                <strong className="tabular-nums text-[#F5B700]">
+                  {prepMinutes} {copy.tracker.minutes}
+                </strong>
+              </div>
+            )}
           </div>
 
           {/* 5-Stage Progress Bar or Cancelled State */}

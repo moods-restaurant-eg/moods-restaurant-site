@@ -21,6 +21,7 @@ import {
   parseHoursRange,
   parseSheetHours,
   parseSheetMenuResponse,
+  parseSheetPrepMinutes,
   removeCartItem,
   resolveDeliveryZone,
   resolveRestaurantOpenStatus,
@@ -436,6 +437,8 @@ test('filterMenuItems and buildWhatsAppUrl behave reliably', () => {
     customer: { name: 'محمود', phone: '01012345678', address: 'قنا', tableNumber: '', notes: '' },
     pickedLocation: { lat: 26.1551, lng: 32.7160 },
   });
+  assert.ok(msg.includes('رسوم التوصيل: حسب المنطقة'));
+  assert.equal(msg.includes('رسوم التوصيل: 25'), false);
   assert.ok(msg.includes('26.155100,32.716000'));
   assert.ok(buildWhatsAppUrl('20XXXXXXXXXX', msg).startsWith('https://wa.me/20XXXXXXXXXX?text='));
 });
@@ -533,4 +536,47 @@ test('sheet hours and forceOpen parse Arabic/boolean flags and compute Cairo ope
 
   assert.equal(parseSheetHours({ weekdays: 'bad', weekend: 'worse' }), null);
 });
+
+test('parseSheetPrepMinutes only accepts real positive sheet numbers and returns null when missing or empty', () => {
+  assert.equal(parseSheetPrepMinutes(undefined), null);
+  assert.equal(parseSheetPrepMinutes(null), null);
+  assert.equal(parseSheetPrepMinutes(''), null);
+  assert.equal(parseSheetPrepMinutes('   '), null);
+  assert.equal(parseSheetPrepMinutes(0), null);
+  assert.equal(parseSheetPrepMinutes(-10), null);
+  assert.equal(parseSheetPrepMinutes('غير محدد'), null);
+  assert.equal(parseSheetPrepMinutes(false), null);
+
+  assert.equal(parseSheetPrepMinutes(25), 25);
+  assert.equal(parseSheetPrepMinutes('30'), 30);
+  assert.equal(parseSheetPrepMinutes('٢٠'), 20);
+
+  const missingPrep = parseSheetMenuResponse({
+    menu: [{ id: '1', name: 'سماش برجر', price: 200, cat: 'برجر', on: true }],
+  });
+  assert.ok(missingPrep);
+  assert.equal(missingPrep.prepMinutes, null);
+
+  const emptyPrep = parseSheetMenuResponse({
+    settings: { 'الوقت المتوقع للتحضير (دقيقة)': '' },
+    menu: [{ id: '1', name: 'سماش برجر', price: 200, cat: 'برجر', on: true }],
+  });
+  assert.ok(emptyPrep);
+  assert.equal(emptyPrep.prepMinutes, null);
+
+  const validSettingsPrep = parseSheetMenuResponse({
+    settings: { 'الوقت المتوقع للتحضير (دقيقة)': '25' },
+    menu: [{ id: '1', name: 'سماش برجر', price: 200, cat: 'برجر', on: true }],
+  });
+  assert.ok(validSettingsPrep);
+  assert.equal(validSettingsPrep.prepMinutes, 25);
+
+  const validTopLevelPrep = parseSheetMenuResponse({
+    'الوقت المتوقع للتحضير (دقيقة)': 18,
+    menu: [{ id: '1', name: 'سماش برجر', price: 200, cat: 'برجر', on: true }],
+  });
+  assert.ok(validTopLevelPrep);
+  assert.equal(validTopLevelPrep.prepMinutes, 18);
+});
+
 
