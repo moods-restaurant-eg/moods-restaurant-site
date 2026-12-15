@@ -13,7 +13,7 @@ export const UI_COPY = {
       langSwitchAria: 'التبديل إلى اللغة الإنجليزية',
     },
     hero: {
-      badge: '4.2 ⭐ على خرائط جوجل — +1300 تقييم',
+      badge: '4.2 ⭐ على خرائط جوجل — +1350 تقييم',
       headline: 'أكل يظبط الموود.. وقعدة تكمل اليوم في قلب قنا',
       subtext:
         'في موودز على شارع 23 يوليو، استمتع بأشهى البرجر والبيتزا والمشويات والحلويات. اطلب أونلاين للتوصيل، الاستلام السريع، أو من طاولتك مباشرة.',
@@ -181,9 +181,9 @@ export const UI_COPY = {
     },
     reviews: {
       sectionTitle: 'تقييم موودز على خرائط جوجل',
-      sectionSubtitle: 'التقييم الظاهر هو تقييم خرائط جوجل (4.2 من أكثر من 1300 تقييم)',
+      sectionSubtitle: 'التقييم الظاهر هو تقييم خرائط جوجل (4.2 من أكثر من 1350 تقييم)',
       googleSummary:
-        'التقييم الظاهر على الموقع هو تقييم خرائط جوجل الرسمي: 4.2 من 5 بناءً على أكثر من 1300 تقييم.',
+        'التقييم الظاهر على الموقع هو تقييم خرائط جوجل الرسمي: 4.2 من 5 بناءً على أكثر من 1350 تقييم.',
       ctaGoogleMaps: 'شوف التقييمات على خرائط جوجل',
       comingSoonNote: 'آراء الضيوف الحقيقية هتتضاف هنا قريباً.',
     },
@@ -232,7 +232,7 @@ export const UI_COPY = {
       langSwitchAria: 'Switch to Arabic',
     },
     hero: {
-      badge: '4.2 ⭐ on Google Maps — +1300 Reviews',
+      badge: '4.2 ⭐ on Google Maps — +1350 Reviews',
       headline: 'Great Food, Better Mood.. In the Heart of Qena',
       subtext:
         'At MOODS on 23 July Street, enjoy juicy smash burgers, stone-baked pizza, grills, desserts & craft drinks. Order online for delivery, fast takeaway, or table service.',
@@ -400,9 +400,9 @@ export const UI_COPY = {
     },
     reviews: {
       sectionTitle: 'MOODS Rating on Google Maps',
-      sectionSubtitle: 'Displayed rating is from Google Maps (4.2 across 1,300+ reviews)',
+      sectionSubtitle: 'Displayed rating is from Google Maps (4.2 across 1,350+ reviews)',
       googleSummary:
-        'The rating shown on this site is our Google Maps rating: 4.2 out of 5 from more than 1,300 reviews.',
+        'The rating shown on this site is our Google Maps rating: 4.2 out of 5 from more than 1,350 reviews.',
       ctaGoogleMaps: 'See Reviews on Google Maps',
       comingSoonNote: 'Verified guest reviews will be added here soon.',
     },

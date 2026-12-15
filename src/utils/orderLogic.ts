@@ -943,7 +943,7 @@ export function parseSheetMenuResponse(raw: unknown): ParsedSheetMenu | null {
       descriptionAr: String(item.desc ?? '').trim(),
       descriptionEn: String(item.desc ?? '').trim(),
       price: Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0,
-      image: trimmedImg || resolveFallbackMenuImage(id, categoryId, name),
+      image: trimmedImg,
     });
   }
 

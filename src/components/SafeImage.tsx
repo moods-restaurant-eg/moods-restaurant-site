@@ -22,9 +22,9 @@ export function SafeImage({
   height,
   fallbackTitle,
 }: SafeImageProps) {
-  const [hasError, setHasError] = useState(false);
+  const [hasError, setHasError] = useState(!src);
 
-  if (hasError) {
+  if (hasError || !src) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#25252B] to-[#1B1B1F] text-[#FFF6E9]/80 p-4 text-center ${className}`}

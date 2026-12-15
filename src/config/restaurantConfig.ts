@@ -124,7 +124,7 @@ export const RESTAURANT_CONFIG = {
 
   // ✅ 6. تقييم خرائط جوجل الظاهر في الهيرو وقسم التقييمات
   googleRating: '4.2',
-  googleReviewCount: '+1300',
+  googleReviewCount: '+1350',
   googleMapsReviewsUrl:
     'https://www.google.com/maps/search/?api=1&query=MOODS+%D9%82%D9%86%D8%A7',
 

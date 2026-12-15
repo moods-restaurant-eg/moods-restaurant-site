@@ -308,9 +308,11 @@ export function MenuSection({
                       <SafeImage
                         src={item.image}
                         alt={
-                          lang === 'ar'
-                            ? `صورة توضيحية: ${itemName}`
-                            : `Illustrative photo: ${itemName}`
+                          !item.image
+                            ? itemName
+                            : lang === 'ar'
+                              ? `صورة توضيحية: ${itemName}`
+                              : `Illustrative photo: ${itemName}`
                         }
                         fallbackTitle={itemName}
                         width={400}
