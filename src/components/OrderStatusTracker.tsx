@@ -117,17 +117,6 @@ export function OrderStatusTracker({
     'تم التسليم': { label: copy.tracker.statusDelivered, Icon: Sparkles },
   };
 
-  const progressPercent =
-    activeStepIndex <= 0
-      ? '20%'
-      : activeStepIndex === 1
-        ? '40%'
-        : activeStepIndex === 2
-          ? '60%'
-          : activeStepIndex === 3
-            ? '80%'
-            : '100%';
-
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(activeOrder.whatsappMessage);
@@ -143,96 +132,113 @@ export function OrderStatusTracker({
       id="order-tracker"
       data-testid="order-status-tracker"
       aria-labelledby="order-tracker-heading"
-      className="bg-[#1B1B1F] text-[#FFF6E9] py-12 sm:py-14 border-y border-[#F5B700]/30"
+      className="bg-[#1B1B1F] text-[#FFF6E9] py-10 sm:py-14 border-y border-white/10"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 animate-fade-up">
-        <div className="bg-[#25252B] rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold text-[#F5B700] mb-1.5">
-                <span>
-                  {copy.tracker.orderNumberLabel}:{' '}
-                  <span data-testid="tracker-order-id" className="tabular-nums">
-                    {activeOrder.orderNumber}
-                  </span>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {copy.tracker.totalLabel}:{' '}
-                  <span data-testid="tracker-order-total" className="tabular-nums">
-                    {activeOrder.total} {copy.menu.currency}
-                  </span>
-                </span>
-              </div>
-              <h2
-                id="order-tracker-heading"
-                className="font-display text-2xl sm:text-3xl font-extrabold text-[#FFF6E9]"
-              >
-                {copy.tracker.sectionTitle}
-              </h2>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <div className="bg-[#24242A] rounded-2xl p-5 sm:p-7 border border-white/10 space-y-5 shadow-lg">
+          {/* Top Line: Order ID & Total & optional Prep Time */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10 text-xs sm:text-sm">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-white/80">
+              <span>
+                {copy.tracker.orderNumberLabel}:{' '}
+                <strong data-testid="tracker-order-id" className="text-white font-extrabold tabular-nums">
+                  {activeOrder.orderNumber}
+                </strong>
+              </span>
+              <span aria-hidden="true" className="text-white/30">·</span>
+              <span>
+                {copy.tracker.totalLabel}:{' '}
+                <strong data-testid="tracker-order-total" className="text-white font-extrabold tabular-nums">
+                  {activeOrder.total} {copy.menu.currency}
+                </strong>
+              </span>
             </div>
 
             {hasPrepMinutes && (
               <div
                 data-testid="tracker-prep-time"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B1B1F] border border-white/10 text-sm shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white/85"
               >
-                <Clock className="w-4 h-4 text-[#FF5A3C]" aria-hidden="true" />
-                <span className="text-[#FFF6E9]/80">
-                  {copy.tracker.estimatedTimeLabel}:
-                </span>
-                <strong className="tabular-nums text-[#F5B700]">
+                <Clock className="w-3.5 h-3.5 text-[#DF3E20]" aria-hidden="true" />
+                <span>{copy.tracker.estimatedTimeLabel}:</span>
+                <strong className="text-[#DF3E20] font-bold tabular-nums">
                   {prepMinutes} {copy.tracker.minutes}
                 </strong>
               </div>
             )}
           </div>
 
-          {/* 5-Stage Progress Bar or Cancelled State */}
+          {/* Single Calm Status Line */}
           {isCancelled ? (
             <div
               role="alert"
               data-testid="tracker-cancelled-state"
-              className="my-8 rounded-2xl bg-[#DF3E20]/15 border border-[#DF3E20]/40 p-6 flex items-center gap-4"
+              className="rounded-xl bg-[#DF3E20]/15 border border-[#DF3E20]/30 p-4 flex items-center gap-3"
             >
-              <XCircle className="w-10 h-10 text-[#FF5A3C] shrink-0" aria-hidden="true" />
-              <div>
-                <p className="font-display text-xl font-bold text-[#FFF6E9]">
+              <XCircle className="w-6 h-6 text-[#DF3E20] shrink-0" aria-hidden="true" />
+              <div className="text-xs sm:text-sm">
+                <p className="font-bold text-white">
                   {copy.tracker.statusCancelled}
                 </p>
-                <p className="text-sm text-[#FFF6E9]/80 mt-1">
+                <p className="text-white/70 mt-0.5">
                   {copy.tracker.cancelledMessage}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="py-8">
-              <div className="grid grid-cols-5 gap-2 sm:gap-4 relative">
+            <div className="space-y-4">
+              {/* Status Header: Title + Current Status badge */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#DF3E20] shrink-0 animate-pulse" aria-hidden="true" />
+                  <h2 id="order-tracker-heading" className="font-display text-base sm:text-lg font-bold text-white">
+                    {copy.tracker.sectionTitle}
+                  </h2>
+                </div>
+
+                <div className="inline-flex items-center gap-2 text-xs">
+                  <span
+                    data-testid="tracker-current-status"
+                    className="px-2.5 py-1 rounded-md bg-[#DF3E20] text-white font-extrabold text-xs"
+                  >
+                    {status}
+                  </span>
+                  <span className="text-white/50 text-[11px] hidden sm:inline">
+                    {isPolling ? copy.tracker.pollingActive : copy.tracker.pollingStopped}
+                  </span>
+                </div>
+              </div>
+
+              {/* Clean compact stages list */}
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2 pt-1">
                 {ACTIVE_ORDER_STATUS_STEPS.map((stepKey, idx) => {
-                  const { label, Icon } =
+                  const { label } =
                     stepLabels[stepKey as Exclude<OrderStatusArabic, 'ملغي'>];
                   const isCompleted = activeStepIndex >= idx;
                   const isCurrent = activeStepIndex === idx;
+
                   return (
                     <div
                       key={stepKey}
                       data-testid={`tracker-step-${idx}`}
-                      className="flex flex-col items-center text-center relative"
+                      className="flex flex-col items-center gap-1.5 text-center"
                     >
                       <div
-                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center mb-2.5 transition-all duration-300 ${
+                        className={`h-1.5 w-full rounded-full transition-all duration-300 ${
                           isCurrent
-                            ? 'bg-[#DF3E20] text-white ring-4 ring-[#FF5A3C]/25 scale-105'
+                            ? 'bg-[#DF3E20]'
                             : isCompleted
-                              ? 'bg-[#F5B700] text-[#1B1B1F]'
-                              : 'bg-[#1B1B1F] text-[#FFF6E9]/40 border border-white/10'
+                              ? 'bg-white'
+                              : 'bg-white/15'
                         }`}
-                      >
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
+                      />
                       <span
-                        className={`text-[11px] sm:text-sm font-bold leading-snug ${
-                          isCompleted ? 'text-[#FFF6E9]' : 'text-[#FFF6E9]/45'
+                        className={`text-[10px] sm:text-xs font-semibold truncate max-w-full ${
+                          isCurrent
+                            ? 'text-[#DF3E20] font-bold'
+                            : isCompleted
+                              ? 'text-white'
+                              : 'text-white/40'
                         }`}
                       >
                         {label}
@@ -241,36 +247,17 @@ export function OrderStatusTracker({
                   );
                 })}
               </div>
-
-              {/* Progress track bar */}
-              <div className="mt-5 h-2 rounded-full bg-[#1B1B1F] overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-[#DF3E20] to-[#F5B700] transition-all duration-500"
-                  style={{ width: progressPercent }}
-                />
-              </div>
-
-              <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#FFF6E9]/70">
-                <span data-testid="tracker-current-status" className="font-bold text-[#F5B700]">
-                  {status}
-                </span>
-                <span>
-                  {isPolling
-                    ? copy.tracker.pollingActive
-                    : copy.tracker.pollingStopped}
-                </span>
-              </div>
             </div>
           )}
 
-          {/* Secondary backup WhatsApp confirmation + Copy + New order */}
-          <div className="pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+          {/* Single Dominant Next Action + Secondary links */}
+          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5">
             <a
               href={activeOrder.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="tracker-whatsapp-link"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1B1B1F] hover:bg-black/60 border border-[#F5B700]/40 text-[#F5B700] text-sm font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#DF3E20] hover:bg-[#C93216] text-white text-xs sm:text-sm font-bold transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>{copy.tracker.openWhatsappBtn}</span>
@@ -279,10 +266,10 @@ export function OrderStatusTracker({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1B1B1F] hover:bg-black/60 border border-white/15 text-[#FFF6E9] text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 hover:text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               {copied ? (
-                <Check className="w-4 h-4 text-[#F5B700]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
               ) : (
                 <Copy className="w-4 h-4" aria-hidden="true" />
               )}
@@ -292,9 +279,9 @@ export function OrderStatusTracker({
             <button
               type="button"
               onClick={onStartNewOrder}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-[#FFF6E9]/75 hover:text-[#FFF6E9] text-sm font-semibold transition-colors cursor-pointer ms-auto"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-white/60 hover:text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer ms-auto"
             >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{copy.tracker.newOrderBtn}</span>
             </button>
           </div>

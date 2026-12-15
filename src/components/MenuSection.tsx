@@ -175,19 +175,6 @@ export function MenuSection({
           </div>
         </div>
 
-        {!isRestaurantOpen && (
-          <div
-            role="alert"
-            data-testid="menu-closed-notice"
-            className="mb-4 flex items-center gap-2 text-xs sm:text-sm font-bold text-[#9F240D] bg-[#DF3E20]/12 border border-[#DF3E20]/30 rounded-xl px-4 py-3"
-          >
-            <Info className="w-4 h-4 text-[#DF3E20] shrink-0" aria-hidden="true" />
-            <span>
-              {copy.closedBanner} — {nextOpenText}
-            </span>
-          </div>
-        )}
-
         {(isLoadingMenu || isUsingFallbackMenu) && (
           <div
             data-testid="menu-status-notice"
@@ -225,10 +212,10 @@ export function MenuSection({
                     setActiveCategory(category.id);
                     setExpandedItemId(null);
                   }}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A3C] ${
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF3E20] ${
                     isActive
-                      ? 'bg-[#1B1B1F] text-[#F5B700] shadow-sm'
-                      : 'bg-white text-[#1B1B1F]/80 hover:text-[#1B1B1F] hover:bg-white/80 border border-[#1B1B1F]/10'
+                      ? 'bg-[#DF3E20] text-white shadow-sm'
+                      : 'bg-white text-[#1B1B1F]/75 hover:text-[#1B1B1F] hover:bg-white/90 border border-[#1B1B1F]/8'
                   }`}
                 >
                   {lang === 'ar' ? category.labelAr : category.labelEn}
@@ -286,7 +273,6 @@ export function MenuSection({
               const itemName = lang === 'ar' ? item.nameAr : item.nameEn;
               const itemDesc =
                 lang === 'ar' ? item.descriptionAr : item.descriptionEn;
-              const badgeText = lang === 'ar' ? item.badgeAr : item.badgeEn;
 
               const handleToggleCard = () => {
                 setExpandedItemId((prev) =>
@@ -304,18 +290,18 @@ export function MenuSection({
                   data-expanded={isExpanded ? 'true' : 'false'}
                   className={`bg-white rounded-2xl overflow-hidden border transition-all duration-200 flex flex-col scroll-mb-24 ${
                     isExpanded
-                      ? '-translate-y-1.5 shadow-xl border-[#FF5A3C]/45 ring-2 ring-[#FF5A3C]/20 mb-6 md:mb-0'
-                      : 'shadow-sm hover:shadow-md border-[#1B1B1F]/8 hover:-translate-y-0.5'
+                      ? '-translate-y-1 shadow-lg border-[#DF3E20]/40 ring-1 ring-[#DF3E20]/20 mb-6 md:mb-0'
+                      : 'shadow-xs hover:shadow-sm border-[#1B1B1F]/8 hover:-translate-y-0.5'
                   }`}
                 >
-                  {/* Full closed-card clickable trigger (image + title + chevron) */}
+                  {/* Closed card trigger: Image + Name + Price + Chevron */}
                   <button
                     type="button"
                     aria-expanded={isExpanded}
                     aria-controls={`menu-card-details-${item.id}`}
                     data-testid={`menu-card-toggle-${item.id}`}
                     onClick={handleToggleCard}
-                    className="w-full text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF5A3C]"
+                    className="w-full text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DF3E20]"
                   >
                     {/* 4:3 Dish Photography */}
                     <div className="relative aspect-[4/3] bg-[#1B1B1F]/5 overflow-hidden">
@@ -330,21 +316,29 @@ export function MenuSection({
                         width={400}
                         height={300}
                         loading="lazy"
-                        className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-[1.02]"
                       />
                     </div>
 
-                    {/* Dish Name & Chevron */}
-                    <div className="px-5 py-4 flex items-center justify-between gap-3">
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#1B1B1F] leading-snug">
-                        {itemName}
-                      </h3>
+                    {/* Dish Name, Price & Chevron */}
+                    <div className="px-4 py-3.5 flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-base sm:text-lg font-bold text-[#1B1B1F] leading-snug truncate">
+                          {itemName}
+                        </h3>
+                        <p className="text-sm font-extrabold text-[#DF3E20] tabular-nums mt-0.5">
+                          {item.price}{' '}
+                          <span className="text-xs font-semibold text-[#1B1B1F]/60">
+                            {copy.menu.currency}
+                          </span>
+                        </p>
+                      </div>
                       <ChevronDown
                         aria-hidden="true"
                         className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
                           isExpanded
                             ? 'rotate-180 text-[#DF3E20]'
-                            : 'text-[#1B1B1F]/55'
+                            : 'text-[#1B1B1F]/40'
                         }`}
                       />
                     </div>
@@ -364,15 +358,9 @@ export function MenuSection({
                           handleToggleCard();
                         }
                       }}
-                      className="px-5 pb-5 pt-1 flex-1 flex flex-col border-t border-[#1B1B1F]/8 cursor-pointer"
+                      className="px-4 pb-4 pt-1 flex-1 flex flex-col border-t border-[#1B1B1F]/8 cursor-pointer"
                     >
-                      {badgeText && (
-                        <p className="text-xs font-bold text-[#E04326] mt-2 mb-1">
-                          {badgeText}
-                        </p>
-                      )}
-
-                      <p className="text-sm text-[#1B1B1F]/75 leading-relaxed mt-1.5 mb-4">
+                      <p className="text-xs sm:text-sm text-[#1B1B1F]/75 leading-relaxed mt-1.5 mb-3">
                         {itemDesc}
                       </p>
 
@@ -381,7 +369,7 @@ export function MenuSection({
                         <button
                           type="button"
                           onClick={() => handleToggleNote(item.id, currentNote)}
-                          className="inline-flex items-center gap-1.5 min-h-[36px] py-1 text-xs font-semibold text-[#1B1B1F]/70 hover:text-[#E04326] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 min-h-[36px] py-1 text-xs font-semibold text-[#1B1B1F]/65 hover:text-[#DF3E20] transition-colors cursor-pointer"
                         >
                           <MessageSquarePlus
                             className="w-3.5 h-3.5"
@@ -401,13 +389,13 @@ export function MenuSection({
                               value={draftNotes[item.id] ?? ''}
                               onChange={(e) =>
                                 setDraftNotes((prev) => ({
-                                  ...prev,
-                                  [item.id]: e.target.value,
+                                   ...prev,
+                                   [item.id]: e.target.value,
                                 }))
                               }
                               placeholder={copy.menu.notePlaceholder}
                               aria-label={`${copy.menu.addNote} - ${itemName}`}
-                              className="flex-1 min-h-[40px] text-xs bg-[#FFF6E9] border border-[#1B1B1F]/15 rounded-lg px-3 py-2 text-[#1B1B1F] focus:outline-none focus:ring-2 focus:ring-[#FF5A3C]"
+                              className="flex-1 min-h-[40px] text-xs bg-[#FFF6E9] border border-[#1B1B1F]/15 rounded-lg px-3 py-2 text-[#1B1B1F] focus:outline-none focus:ring-2 focus:ring-[#DF3E20]"
                             />
                             <button
                               type="button"
@@ -422,12 +410,12 @@ export function MenuSection({
                       </div>
 
                       {/* Price & Add / Stepper Row */}
-                      <div className="pt-3 border-t border-[#1B1B1F]/10 flex items-center justify-between gap-3">
+                      <div className="pt-3 border-t border-[#1B1B1F]/8 flex items-center justify-between gap-3">
                         <div className="tabular-nums">
-                          <span className="text-xl font-extrabold text-[#1B1B1F]">
+                          <span className="text-lg sm:text-xl font-extrabold text-[#1B1B1F]">
                             {item.price}
                           </span>{' '}
-                          <span className="text-xs font-bold text-[#1B1B1F]/70">
+                          <span className="text-xs font-semibold text-[#1B1B1F]/60">
                             {copy.menu.currency}
                           </span>
                         </div>
@@ -442,7 +430,7 @@ export function MenuSection({
                             data-testid={`add-item-${item.id}`}
                             aria-label={`${copy.menu.add} ${itemName}`}
                             title={!isRestaurantOpen ? nextOpenText : undefined}
-                            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#DF3E20] hover:bg-[#C93216] disabled:opacity-45 disabled:cursor-not-allowed text-white text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1B1F]"
+                            className="min-h-[42px] inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl bg-[#DF3E20] hover:bg-[#C93216] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1B1F]"
                           >
                             <Plus className="w-4 h-4" aria-hidden="true" />
                             <span>{copy.menu.add}</span>
@@ -457,13 +445,13 @@ export function MenuSection({
                                   ? `تقليل كمية ${itemName}`
                                   : `Decrease quantity of ${itemName}`
                               }
-                              className="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-white/15 transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/15 transition-colors cursor-pointer"
                             >
-                              <Minus className="w-4 h-4" aria-hidden="true" />
+                              <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                             <span
                               data-testid={`item-qty-${item.id}`}
-                              className="w-7 text-center text-sm font-extrabold tabular-nums text-[#F5B700]"
+                              className="w-7 text-center text-xs sm:text-sm font-extrabold tabular-nums text-white"
                             >
                               {qty}
                             </span>
@@ -476,7 +464,7 @@ export function MenuSection({
                                   ? `زيادة كمية ${itemName}`
                                   : `Increase quantity of ${itemName}`
                               }
-                              className="w-9 h-9 rounded-lg flex items-center justify-center hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                             >
                               <Plus className="w-4 h-4" aria-hidden="true" />
                             </button>

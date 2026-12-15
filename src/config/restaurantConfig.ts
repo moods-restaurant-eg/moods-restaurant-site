@@ -166,8 +166,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: '2 Double Smash Burgers + large crispy fries + 2 soft drinks or mojitos',
     price: 420,
     image: MOODS_IMAGES.smashBurger,
-    badgeAr: 'الأكثر طلباً',
-    badgeEn: 'Best Seller',
   },
   {
     id: 'offer-family-feast',
@@ -178,8 +176,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: '2 Large Pizzas (Margherita & Pepperoni) + 6 chicken wings + 1L Pepsi',
     price: 590,
     image: MOODS_IMAGES.artisanPizza,
-    badgeAr: 'وفر 120 ج.م',
-    badgeEn: 'Save 120 EGP',
   },
   {
     id: 'offer-grill-mix',
@@ -232,8 +228,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Herb-marinated chicken breast served with saffron rice, grilled veggies & mushroom sauce',
     price: 265,
     image: MOODS_IMAGES.mainGrill,
-    badgeAr: 'اختيار الشيف',
-    badgeEn: 'Chef Pick',
   },
   {
     id: 'main-beef-pepper',
@@ -296,8 +290,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Two smashed beef patties, aged cheddar, caramelized onions, lettuce & MOODS sauce',
     price: 215,
     image: MOODS_IMAGES.smashBurger,
-    badgeAr: 'الأكثر مبيعاً',
-    badgeEn: 'Top Rated',
   },
   {
     id: 'burger-mushroom-swiss',
@@ -360,8 +352,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Hand-stretched dough with rich tomato sauce, fresh mozzarella & crispy pepperoni',
     price: 220,
     image: MOODS_IMAGES.artisanPizza,
-    badgeAr: 'طازجة من الفرن',
-    badgeEn: 'Oven Fresh',
   },
   {
     id: 'pizza-margherita',
@@ -434,8 +424,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: '8 crispy wings glazed in spicy buffalo or smoky BBQ sauce with ranch dip',
     price: 155,
     image: MOODS_IMAGES.mainGrill,
-    badgeAr: 'مقرمشة',
-    badgeEn: 'Crispy',
   },
   {
     id: 'app-mozzarella-sticks',
@@ -488,8 +476,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Warm crisp waffle drizzled with melted Belgian chocolate, vanilla gelato & berries',
     price: 145,
     image: MOODS_IMAGES.dessertDrinks,
-    badgeAr: 'الأشهر في الكافيه',
-    badgeEn: 'Cafe Favorite',
   },
   {
     id: 'dessert-molten-cake',
@@ -552,8 +538,6 @@ export const MENU_ITEMS: MenuItem[] = [
     descriptionEn: 'Fresh espresso over chilled milk, whipped cream & rich caramel drizzle',
     price: 95,
     image: MOODS_IMAGES.dessertDrinks,
-    badgeAr: 'منعش',
-    badgeEn: 'Refreshing',
   },
   {
     id: 'drink-strawberry-mojito',

@@ -223,17 +223,24 @@ export default function App() {
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       className="min-h-screen flex flex-col bg-[#FFF6E9] text-[#1B1B1F]"
     >
-      {/* Closed Restaurant Banner when sheet or schedule indicates closed */}
+      {/* Closed Restaurant Banner: calm single-line status + next action */}
       {!isRestaurantOpen && (
         <div
           role="alert"
           data-testid="restaurant-closed-banner"
-          className="sticky top-0 z-40 bg-[#DF3E20] text-white px-4 py-2.5 text-center text-sm font-bold flex items-center justify-center gap-2 shadow-md"
+          className="sticky top-0 z-40 bg-[#1B1B1F] text-[#FFF6E9] border-b border-white/10 px-4 py-2 text-center text-xs sm:text-sm font-medium flex items-center justify-center gap-3 shadow-xs"
         >
-          <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="inline-block w-2 h-2 rounded-full bg-[#DF3E20] shrink-0" aria-hidden="true" />
           <span>
-            {copy.closedBanner} — {nextOpenText}
+            {copy.closedBanner} · {nextOpenText}
           </span>
+          <span aria-hidden="true" className="text-white/30 hidden sm:inline">|</span>
+          <a
+            href="#menu"
+            className="text-[#DF3E20] hover:underline font-bold text-xs shrink-0"
+          >
+            {lang === 'ar' ? 'تصفح المنيو' : 'Browse Menu'}
+          </a>
         </div>
       )}
 

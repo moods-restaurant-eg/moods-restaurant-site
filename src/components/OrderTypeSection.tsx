@@ -87,25 +87,25 @@ export function OrderTypeSection({
                 aria-pressed={isSelected}
                 data-testid={`order-type-${type}`}
                 onClick={() => onSelectOrderType(type)}
-                className={`group text-start rounded-2xl p-6 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A3C] ${
+                className={`group text-start rounded-2xl p-6 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DF3E20] ${
                   isSelected
-                    ? 'bg-[#1B1B1F] text-[#FFF6E9] shadow-xl ring-2 ring-[#FF5A3C] -translate-y-0.5'
-                    : 'bg-white text-[#1B1B1F] shadow-sm hover:shadow-md border border-[#1B1B1F]/10 hover:-translate-y-0.5'
+                    ? 'bg-[#1B1B1F] text-[#FFF6E9] shadow-md ring-2 ring-[#DF3E20] -translate-y-0.5'
+                    : 'bg-white text-[#1B1B1F] shadow-xs hover:shadow-sm border border-[#1B1B1F]/8 hover:-translate-y-0.5'
                 }`}
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div
                     className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isSelected
-                        ? 'bg-[#FF5A3C] text-white'
-                        : 'bg-[#FFF6E9] text-[#FF5A3C] group-hover:bg-[#FF5A3C] group-hover:text-white'
+                        ? 'bg-[#DF3E20] text-white'
+                        : 'bg-[#FFF6E9] text-[#DF3E20] group-hover:bg-[#DF3E20] group-hover:text-white'
                     }`}
                   >
                     <Icon className="w-6 h-6" aria-hidden="true" />
                   </div>
 
                   {isSelected && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5B700] whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DF3E20] whitespace-nowrap">
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                       <span>{copy.orderType.selectedLabel}</span>
                     </span>
@@ -124,7 +124,7 @@ export function OrderTypeSection({
                 </p>
                 <p
                   className={`text-xs font-bold tabular-nums ${
-                    isSelected ? 'text-[#F5B700]' : 'text-[#E04326]'
+                    isSelected ? 'text-[#DF3E20]' : 'text-[#1B1B1F]/80'
                   }`}
                 >
                   {meta}
