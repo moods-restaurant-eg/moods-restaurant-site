@@ -1,5 +1,4 @@
 import {
-import {generatedMenuPhoto} from './menuPhotos';
   MENU_CATEGORIES,
   MENU_ITEMS,
   MOODS_IMAGES,
@@ -8,6 +7,7 @@ import {generatedMenuPhoto} from './menuPhotos';
   type MenuItem,
   type OrderType,
 } from '../config/restaurantConfig';
+import {generatedMenuPhoto} from './menuPhotos';
 
 export interface CartItem {
   item: MenuItem;
