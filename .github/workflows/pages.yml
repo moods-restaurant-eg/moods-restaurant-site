@@ -20,6 +20,19 @@ jobs:
           node-version: 20
       - name: Install
         run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Compress images to WebP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp
+          for f in src/assets/images/*.jpg; do
+            base="${f%.jpg}"
+            case "$(basename "$f")" in
+              hero_*) w=1400 ;;
+              *) w=800 ;;
+            esac
+            cwebp -quiet -q 78 -resize $w 0 "$f" -o "$base.webp"
+          done
+          grep -rl '.jpg' src --include='*.ts' --include='*.tsx' | xargs -r sed -i 's/.jpg/.webp/g'
       - name: Build
         run: npx vite build --base=/moods-restaurant-site/
       - name: Include images and fix absolute paths
