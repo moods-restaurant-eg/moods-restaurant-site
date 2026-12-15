@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOODS Restaurant &amp; Cafe | مطعم وكافيه في قنا</title>
+    <meta
+      name="description"
+      content="اطلب أونلاين من مطعم وكافيه موودز (MOODS) في شارع 23 يوليو بقنا — برجر، بيتزا، مشويات، حلويات ومشروبات مميزة. توصيل سريع، تيك أواي، وجلسات دورين مع ركن للأطفال."
+    />
+
+    <!-- Open Graph / WhatsApp & Facebook Preview -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="MOODS Restaurant & Cafe" />
+    <meta property="og:title" content="MOODS Restaurant &amp; Cafe | مطعم وكافيه في قنا" />
+    <meta
+      property="og:description"
+      content="أكل يظبط الموود وقعدة تكمل اليوم في قلب قنا. تصفح المنيو واطلب توصيل أو تيك أواي أو من طاولتك مباشرة عبر واتساب."
+    />
+    <meta property="og:image" content="/src/assets/images/hero_moods_feast_1797279371724.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MOODS Restaurant &amp; Cafe | مطعم وكافيه في قنا" />
+    <meta
+      name="twitter:description"
+      content="اطلب أونلاين من مطعم وكافيه موودز في قنا — توصيل، استلام من المطعم، أو صالة دورين مع ركن أطفال."
+    />
+
+    <!-- Google Fonts: Cairo (Body) & Changa (Bold Display Headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Changa:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Restaurant Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "MOODS Restaurant & Cafe",
+        "alternateName": "مطعم وكافيه موودز",
+        "description": "مطعم وكافيه في قلب قنا يضم دورين وجلسات مريحة، ركن أطفال، تيك أواي سريع، ومنيو متنوع من الوجبات الرئيسية والبرجر والبيتزا والحلويات والمشروبات.",
+        "servesCuisine": ["Burgers", "Pizza", "Grills", "Cafe", "Desserts", "Egyptian"],
+        "priceRange": "$$",
+        "telephone": "+20963339997",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "23 July Street (شارع 23 يوليو)",
+          "addressLocality": "Qena",
+          "addressRegion": "Qena Governorate",
+          "addressCountry": "EG"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.1583517,
+          "longitude": 32.7126691
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.2",
+          "reviewCount": "1300"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday",
+              "Sunday",
+              "Monday",
+              "Tuesday",
+              "Wednesday"
+            ],
+            "opens": "10:00",
+            "closes": "02:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Thursday", "Friday"],
+            "opens": "10:00",
+            "closes": "03:00"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#FFF6E9] text-[#1B1B1F] antialiased selection:bg-[#FF5A3C] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

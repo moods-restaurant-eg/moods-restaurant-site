@@ -1,0 +1,6 @@
+{
+  "name": "MOODS Restaurant & Cafe",
+  "description": "MOODS Restaurant & Cafe in Qena (23 July Street) — modern online menu, smart WhatsApp ordering, delivery, takeaway, and dine-in experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

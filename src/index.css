@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-body: "Cairo", system-ui, -apple-system, sans-serif;
+    --font-display: "Changa", "Cairo", system-ui, sans-serif;
+    --moods-charcoal: #1B1B1F;
+    --moods-charcoal-soft: #25252B;
+    --moods-cream: #FFF6E9;
+    --moods-cream-card: #FFFFFF;
+    --moods-coral: #FF5A3C;
+    --moods-coral-dark: #E04326;
+    --moods-gold: #F5B700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--moods-cream);
+    color: var(--moods-charcoal);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Tabular numbers for EGP prices, totals, and phone numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth fade-up entrance animation respecting reduced motion */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal sticky category strip on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
