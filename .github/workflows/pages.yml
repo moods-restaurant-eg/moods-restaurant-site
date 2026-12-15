@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 20
       - name: Install
-        run: npm install --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
       - name: Build
         run: npx vite build --base=/moods-restaurant-site/
       - name: Include images and fix absolute paths
