@@ -1,4 +1,5 @@
 import {
+import {generatedMenuPhoto} from './menuPhotos';
   MENU_CATEGORIES,
   MENU_ITEMS,
   MOODS_IMAGES,
@@ -943,7 +944,7 @@ export function parseSheetMenuResponse(raw: unknown): ParsedSheetMenu | null {
       descriptionAr: String(item.desc ?? '').trim(),
       descriptionEn: String(item.desc ?? '').trim(),
       price: Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0,
-      image: trimmedImg,
+      image: trimmedImg || generatedMenuPhoto(name),
     });
   }
 
