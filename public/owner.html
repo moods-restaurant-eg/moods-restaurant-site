@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة MOODS — إدارة المنيو</title>
+<style>
+:root{--bg:#0f0f12;--card:#17171c;--line:#26262e;--ink:#f2f2f4;--dim:#9a9aa6;--acc:#FF5A3C;--ok:#2e9e63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 14px}
+.brand{font-weight:800;letter-spacing:.5px}
+.brand small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:#22222a;color:var(--ink)}
+button:disabled{opacity:.5}
+input,select,textarea{width:100%;font:inherit;background:#101015;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.hide{display:none!important}
+.msg{font-size:13px;color:#ffb4a5;min-height:20px;margin-top:8px}
+.cat{font-size:13px;color:var(--dim);margin:18px 4px 8px;font-weight:700}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.item img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#222}
+.item .n{flex:1;min-width:0}
+.item .n b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .n span{font-size:12px;color:var(--dim)}
+.item.off{opacity:.5}
+.item button{padding:8px 10px;font-size:12px;border-radius:10px}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#0f0f12ee;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;max-width:640px;margin:0 auto}
+.bar button{flex:1}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:18px 16px 22px}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.thumb{width:100%;height:150px;object-fit:cover;border-radius:12px;background:#222;margin-top:8px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px}
+.chk input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">MOODS<small>لوحة إدارة المنيو</small></div>
+    <button class="ghost hide" id="logout">خروج</button>
+  </header>
+
+  <div id="setup" class="card hide">
+    <h3>تفعيل الحساب</h3>
+    <p style="color:var(--dim);font-size:13px;margin:6px 0 0">اختار باسورد لنفسك. الرابط ده بيشتغل مرة واحدة بس وبعدها يبقى ميت.</p>
+    <label>الباسورد الجديد (8 حروف على الأقل)</label>
+    <input id="setupPass" type="password" autocomplete="new-password">
+    <label>تأكيد الباسورد</label>
+    <input id="setupPass2" type="password" autocomplete="new-password">
+    <div class="msg" id="setupMsg"></div>
+    <button id="setupBtn" style="width:100%;margin-top:8px">تفعيل ودخول</button>
+  </div>
+
+  <div id="login" class="card hide">
+    <h3>دخول</h3>
+    <label>اسم المستخدم</label>
+    <input id="user" value="moods" autocomplete="username">
+    <label>الباسورد</label>
+    <input id="pass" type="password" autocomplete="current-password">
+    <div class="msg" id="loginMsg"></div>
+    <button id="loginBtn" style="width:100%;margin-top:8px">دخول</button>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="msg" id="panelMsg"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="bar hide" id="bar">
+  <button id="addBtn">＋ صنف جديد</button>
+</div>
+
+<div class="modal hide" id="modal">
+  <div class="sheet">
+    <h3 id="modalTitle">صنف جديد</h3>
+    <label>اسم الصنف</label>
+    <input id="fName" maxlength="120">
+    <div class="row">
+      <div>
+        <label>السعر (ج.م)</label>
+        <input id="fPrice" type="number" inputmode="decimal" min="0" step="1">
+      </div>
+      <div>
+        <label>القسم</label>
+        <select id="fCat"></select>
+      </div>
+    </div>
+    <div id="newCatWrap" class="hide">
+      <label>اسم القسم الجديد</label>
+      <input id="fNewCat" maxlength="40">
+    </div>
+    <label>الوصف</label>
+    <textarea id="fDesc" rows="3" maxlength="400"></textarea>
+    <label>الصورة</label>
+    <input id="fFile" type="file" accept="image/*">
+    <img id="fPreview" class="thumb hide" alt="">
+    <div class="chk"><input id="fOn" type="checkbox" checked><span style="font-size:14px">ظاهر في المنيو</span></div>
+    <div class="msg" id="modalMsg"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="cancelBtn">إلغاء</button>
+      <button id="saveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzqy7-kkAnWEpBvUWG-wF1o5JHga9PkW37370IdlzgoZZu3rRr0idCkk68KAF3nUuNZxg/exec';
+var CATS = ['عروض','وجبات رئيسية','برجر وساندوتشات','بيتزا ومعجنات','مقبلات','حلويات','مشروبات ساخنة وباردة'];
+var KEY = 'moods_owner_sess';
+var sess = localStorage.getItem(KEY) || '';
+var items = [];
+var editing = null;
+var pendingImg = '';
+
+function $(id){ return document.getElementById(id); }
+function show(id,on){ $(id).classList.toggle('hide', !on); }
+
+function api(action, payload){
+  var body = JSON.stringify(Object.assign({action:action}, payload||{}));
+  return fetch(API + '?t=' + Date.now(), {
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:body, redirect:'follow'
+  }).then(function(r){ return r.text(); }).then(function(t){
+    var j;
+    try { j = JSON.parse(t); } catch(e){ throw new Error('رد غير متوقع من السيرفر'); }
+    if (j && j.error) throw new Error(j.error);
+    return j;
+  });
+}
+
+function boot(){
+  var q = new URLSearchParams(location.search);
+  var token = q.get('token');
+  if (token) { show('setup',true); return; }
+  if (sess) {
+    api('owner_state', {session:sess}).then(function(j){
+      if (j && j.in) { enterPanel(); } else { sess=''; localStorage.removeItem(KEY); show('login',true); }
+    }).catch(function(){ show('login',true); });
+    return;
+  }
+  show('login',true);
+}
+
+$('setupBtn').onclick = function(){
+  var a=$('setupPass').value, b=$('setupPass2').value;
+  if (a.length < 8) { $('setupMsg').textContent='الباسورد لازم 8 حروف على الأقل'; return; }
+  if (a !== b) { $('setupMsg').textContent='الباسوردين مش زي بعض'; return; }
+  var token = new URLSearchParams(location.search).get('token');
+  this.disabled = true;
+  api('owner_setup', {token:token, pass:a}).then(function(j){
+    sess = j.session; localStorage.setItem(KEY, sess);
+    history.replaceState(null,'',location.pathname);
+    show('setup',false); enterPanel();
+  }).catch(function(e){ $('setupMsg').textContent = e.message; }).then(function(){ $('setupBtn').disabled=false; });
+};
+
+$('loginBtn').onclick = function(){
+  var u=$('user').value.trim(), p=$('pass').value;
+  if (!p) { $('loginMsg').textContent='اكتب الباسورد'; return; }
+  this.disabled = true;
+  api('owner_login', {user:u, pass:p}).then(function(j){
+    sess = j.session; localStorage.setItem(KEY, sess);
+    $('pass').value=''; $('loginMsg').textContent='';
+    show('login',false); enterPanel();
+  }).catch(function(e){ $('loginMsg').textContent = e.message; }).then(function(){ $('loginBtn').disabled=false; });
+};
+
+$('logout').onclick = function(){
+  api('owner_logout', {session:sess}).catch(function(){});
+  sess=''; localStorage.removeItem(KEY);
+  show('panel',false); show('bar',false); show('logout',false); show('login',true);
+};
+
+function enterPanel(){
+  show('panel',true); show('bar',true); show('logout',true);
+  loadMenu();
+}
+
+function loadMenu(){
+  $('panelMsg').textContent = 'بتحميل المنيو…';
+  api('owner_menu', {session:sess}).then(function(j){
+    items = j.items || [];
+    $('panelMsg').textContent = '';
+    render();
+  }).catch(function(e){
+    $('panelMsg').textContent = e.message;
+    if (/الجلسة/.test(e.message)) { sess=''; localStorage.removeItem(KEY); show('panel',false); show('bar',false); show('logout',false); show('login',true); }
+  });
+}
+
+function render(){
+  var box = $('list'); box.innerHTML='';
+  var groups = {};
+  items.forEach(function(it){ var c = it.cat || 'بدون قسم'; (groups[c]=groups[c]||[]).push(it); });
+  var order = CATS.concat(Object.keys(groups).filter(function(c){ return CATS.indexOf(c)<0; }));
+  order.forEach(function(cat){
+    var g = groups[cat]; if (!g) return;
+    var h = document.createElement('div'); h.className='cat'; h.textContent = cat + ' (' + g.length + ')'; box.appendChild(h);
+    g.forEach(function(it){
+      var d = document.createElement('div'); d.className = 'item' + (it.on ? '' : ' off');
+      var im = document.createElement('img'); im.src = it.img || ''; im.alt='';
+      im.onerror = function(){ this.style.visibility='hidden'; };
+      var n = document.createElement('div'); n.className='n';
+      var b = document.createElement('b'); b.textContent = it.name || '(بدون اسم)';
+      var s = document.createElement('span'); s.textContent = it.price + ' ج.م';
+      n.appendChild(b); n.appendChild(s);
+      var tg = document.createElement('button'); tg.className='ghost'; tg.textContent = it.on ? 'إخفاء' : 'إظهار';
+      tg.onclick = function(){ toggle(it); };
+      var ed = document.createElement('button'); ed.textContent='تعديل'; ed.onclick = function(){ openEditor(it); };
+      d.appendChild(im); d.appendChild(n); d.appendChild(tg); d.appendChild(ed);
+      box.appendChild(d);
+    });
+  });
+  if (!items.length) box.innerHTML = '<div class="card">مفيش أصناف. اضغط «صنف جديد».</div>';
+}
+
+function toggle(it){
+  var copy = Object.assign({}, it, {on: !it.on});
+  api('owner_save', {session:sess, item:copy}).then(function(){ loadMenu(); })
+    .catch(function(e){ $('panelMsg').textContent = e.message; });
+}
+
+function fillCats(current){
+  var sel = $('fCat'); sel.innerHTML='';
+  CATS.forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); });
+  var other = current && CATS.indexOf(current) < 0;
+  var o2 = document.createElement('option'); o2.value='__new'; o2.textContent='قسم جديد…'; sel.appendChild(o2);
+  sel.value = other ? '__new' : (current || CATS[0]);
+  show('newCatWrap', other);
+  $('fNewCat').value = other ? current : '';
+  sel.onchange = function(){ show('newCatWrap', sel.value === '__new'); };
+}
+
+function openEditor(it){
+  editing = it || null; pendingImg = it ? (it.img || '') : '';
+  $('modalTitle').textContent = it ? 'تعديل الصنف' : 'صنف جديد';
+  $('fName').value = it ? it.name : '';
+  $('fPrice').value = it ? it.price : '';
+  $('fDesc').value = it ? it.desc : '';
+  $('fOn').checked = it ? !!it.on : true;
+  fillCats(it ? it.cat : CATS[0]);
+  $('fFile').value = '';
+  $('modalMsg').textContent = '';
+  var pv = $('fPreview');
+  if (pendingImg) { pv.src = pendingImg; show('fPreview', true); } else { show('fPreview', false); }
+  show('modal', true);
+}
+
+$('addBtn').onclick = function(){ openEditor(null); };
+$('cancelBtn').onclick = function(){ show('modal', false); };
+
+$('fFile').onchange = function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  $('modalMsg').textContent = 'بترفع الصورة…';
+  downscale(f).then(function(dataUrl){
+    pendingImg = dataUrl;
+    $('fPreview').src = dataUrl; show('fPreview', true);
+    return api('owner_upload', {session:sess, name:f.name, mime:'image/jpeg', data:dataUrl});
+  }).then(function(j){
+    pendingImg = j.url;
+    $('fPreview').src = j.url;
+    $('modalMsg').textContent = 'الصورة اترفعت';
+  }).catch(function(e){ $('modalMsg').textContent = e.message; });
+};
+
+function downscale(file){
+  return new Promise(function(resolve, reject){
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function(){
+      var max = 1000, w = img.naturalWidth, h = img.naturalHeight;
+      if (w > max) { h = Math.round(h * max / w); w = max; }
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('الصورة مش مقروءة')); };
+    img.src = url;
+  });
+}
+
+$('saveBtn').onclick = function(){
+  var cat = $('fCat').value === '__new' ? $('fNewCat').value.trim() : $('fCat').value;
+  if (!cat) { $('modalMsg').textContent='اكتب اسم القسم'; return; }
+  var item = {
+    code: editing ? editing.code : '',
+    name: $('fName').value.trim(),
+    price: Number($('fPrice').value),
+    cat: cat,
+    desc: $('fDesc').value.trim(),
+    img: pendingImg || '',
+    on: $('fOn').checked
+  };
+  if (!item.name) { $('modalMsg').textContent='اسم الصنف مطلوب'; return; }
+  if (!isFinite(item.price) || item.price < 0) { $('modalMsg').textContent='السعر مش صحيح'; return; }
+  this.disabled = true;
+  api('owner_save', {session:sess, item:item}).then(function(){
+    show('modal', false); loadMenu();
+  }).catch(function(e){ $('modalMsg').textContent = e.message; }).then(function(){ $('saveBtn').disabled=false; });
+};
+
+boot();
+</script>
+</body>
+</html>
