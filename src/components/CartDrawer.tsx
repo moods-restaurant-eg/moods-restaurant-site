@@ -255,6 +255,16 @@ export function CartDrawer({
         }
       }
 
+      // Fail closed. If the menu could not be fetched just now we cannot prove
+      // the items are still sold at the prices on screen, so no order leaves
+      // this device. The cart is left untouched and the customer can retry.
+      if (!latestMenu) {
+        setServerError(
+          'مش قادرين نتأكد من المنيو الحالي دلوقتي. اتأكد من النت وجرب تاني — سلة طلبك زي ما هي.'
+        );
+        return;
+      }
+
       const statusAtCheckout = computeRestaurantOpenFromSheet({
         parsedMenu: latestMenu,
         baseOpeningHours: RESTAURANT_CONFIG.openingHours,
