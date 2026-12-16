@@ -37,8 +37,9 @@ import { ReviewsCarousel } from './components/ReviewsCarousel';
 import { GallerySection } from './components/GallerySection';
 import { LocationFooter } from './components/LocationFooter';
 import { MobileStickyBar } from './components/MobileStickyBar';
+import { readCachedMenu, writeCachedMenu } from './utils/menuCache';
 
-const OPEN_STATUS_POLL_MS = 60_000;
+const OPEN_STATUS_POLL_MS = 300_000;
 
 export default function App() {
   // Cart, order ID, and delivery coordinates live strictly in memory (no localStorage)
@@ -125,6 +126,7 @@ export default function App() {
           setIsRestaurantOpen(openStatus.open);
           setStatusCheckedAt(Date.now());
           setIsUsingFallbackMenu(false);
+          writeCachedMenu(parsed);
         })
         .catch(() => {
           if (!active) return;
@@ -151,6 +153,32 @@ export default function App() {
           }
         });
     };
+
+    // Paint the last menu the server sent us straight away, then refresh it in
+    // the background. On a slow connection this is the difference between a
+    // four second wait and an instant menu.
+    const cachedMenu = readCachedMenu();
+    if (cachedMenu) {
+      setMenuItems(cachedMenu.menu);
+      setCategories(cachedMenu.categories);
+      setDeliveryZones(cachedMenu.zones);
+      const cachedActiveZone = cachedMenu.zones.find((z) => z.active);
+      if (cachedMenu.deliveryFee !== null) {
+        setDeliveryFeeEgp(cachedMenu.deliveryFee);
+      } else if (cachedActiveZone) {
+        setDeliveryFeeEgp(cachedActiveZone.fee);
+      }
+      setMinOrderEgp(cachedMenu.minOrder ?? RESTAURANT_CONFIG.minOrderEgp);
+      setSheetPrepMinutes(cachedMenu.prepMinutes);
+      const cachedStatus = computeRestaurantOpenFromSheet({
+        parsedMenu: cachedMenu,
+        baseOpeningHours: RESTAURANT_CONFIG.openingHours,
+      });
+      setEffectiveOpeningHours(cachedStatus.effectiveOpeningHours);
+      setIsRestaurantOpen(cachedStatus.open);
+      setIsUsingFallbackMenu(false);
+      setIsLoadingMenu(false);
+    }
 
     refreshFromScript(true);
     const pollTimer = window.setInterval(
