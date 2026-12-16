@@ -127,6 +127,13 @@ export default function App() {
           setStatusCheckedAt(Date.now());
           setIsUsingFallbackMenu(false);
           writeCachedMenu(parsed);
+          // Drop cart lines whose item no longer exists on the server menu, so a
+          // cached menu can never leave a removed dish sitting in the cart.
+          setCart((prev) => {
+            const live = new Set(parsed.menu.map((m) => m.id));
+            const next = prev.filter((line) => live.has(line.item.id));
+            return next.length === prev.length ? prev : next;
+          });
         })
         .catch(() => {
           if (!active) return;

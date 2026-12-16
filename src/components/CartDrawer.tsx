@@ -226,6 +226,35 @@ export function CartDrawer({
         latestMenu = null;
       }
 
+      // The menu on screen can be the cached copy painted before the server
+      // answered. Check the cart against the menu the server just returned:
+      // an item that is gone, or a price that moved, must stop the order here
+      // instead of letting the customer send a total they never saw.
+      if (latestMenu) {
+        const liveById = new Map(latestMenu.menu.map((m) => [m.id, m]));
+        const gone = cart.filter((line) => !liveById.has(line.item.id));
+        if (gone.length > 0) {
+          setServerError(
+            `الأصناف دي اتشالت من المنيو: ${gone
+              .map((line) => line.item.nameAr)
+              .join('، ')}. شيلها من السلة وجرب تاني.`
+          );
+          return;
+        }
+        const liveSubtotal = cart.reduce(
+          (sum, line) =>
+            sum +
+            (liveById.get(line.item.id)?.price ?? line.item.price) * line.quantity,
+          0
+        );
+        if (Math.abs(liveSubtotal - totals.subtotal) > 0.5) {
+          setServerError(
+            'الأسعار اتحدثت من وقت ما فتحت الصفحة. اقفل السلة وافتحها تاني عشان تشوف السعر الحالي قبل ما تبعت الطلب.'
+          );
+          return;
+        }
+      }
+
       const statusAtCheckout = computeRestaurantOpenFromSheet({
         parsedMenu: latestMenu,
         baseOpeningHours: RESTAURANT_CONFIG.openingHours,
