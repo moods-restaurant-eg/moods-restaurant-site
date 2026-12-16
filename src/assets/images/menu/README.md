@@ -30,7 +30,7 @@ from the owner panel (the sheet's photo cell) always overrides them.
 - `a002.webp` - كرواسون تشيز لافر
 - `a003.webp` - كرواسون سموكي هوكي
 - `a004.webp` - كرواسون نوتيلا
-- `f005.webp` - الافروجي
+- `f005.webp` - الافونجي
 - `f006.webp` - ايطاليان موزريلا
 - `f007.webp` - بسطرمة رول
 - `f008.webp` - مودز سموكي
