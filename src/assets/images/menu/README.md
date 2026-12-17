@@ -20,7 +20,8 @@ from the owner panel (the sheet's photo cell) always overrides them.
 
 ## Status
 
-- Published: **176 names** (first batch of 20 + 156 of the remaining 185).
+- Published: **205 names** — every planned item now has an illustrative photo.
+  The last 28 (f038-f041, f118-f120, f129-f137, f147-f152, f198-f205) landed 17 Dec 2026.
 - Pending: **28 names** (image generation stopped at the daily limit of 210 images/day).
 - Categories excluded by design: إضافات / اضافات / صوصات (add-ons and sauces) keep neutral name blocks.
 
